@@ -7,6 +7,7 @@ import { useReducedMotion } from "../../motion/use-reduced-motion";
 import { Pass } from "../../ui/pass";
 import { Ticket } from "../../ui/ticket";
 import "./about.css";
+import { withBrand } from "../../ui/brand";
 
 type AboutCopy = typeof he.about;
 type Side = "agent" | "me";
@@ -73,11 +74,11 @@ export function AboutPage() {
 
 		<section className="about-reasons"><div className="inner-wrap"><div className="reasons">
 			<article className="reason r-work" aria-labelledby="about-work">
-				<div className="reason-text"><h2 id="about-work">{copy.work.title}</h2><p>{copy.work.body}</p></div>
+				<div className="reason-text"><h2 id="about-work">{copy.work.title}</h2><p>{withBrand(copy.work.body)}</p></div>
 				<div className="site-log">
 					<span className="site-log-title">{copy.work.logTitle}</span>
 					<ul>{copy.work.log.map(([event, state], index) => <li key={event} className={index === 0 ? "live" : ""}>
-						<span>{event}</span><b>{state}</b>
+						<span>{withBrand(event)}</span><b>{state}</b>
 					</li>)}</ul>
 				</div>
 			</article>

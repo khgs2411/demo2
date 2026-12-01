@@ -2,6 +2,7 @@ import { act, cleanup, fireEvent, render, screen, within } from "@testing-librar
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { App } from "./app";
 import { i18n } from "../i18n";
+import { byFullText } from "../test-text";
 
 beforeEach(async () => {
 	vi.stubGlobal("matchMedia", () => ({ matches: true, addEventListener() {}, removeEventListener() {} }));
@@ -20,7 +21,7 @@ it.each(["#/", "#/packages", "#/demo", "#/book", "#/book/system", "#/account"])(
 		window.history.replaceState(null, "", hash);
 		render(<App />);
 		const hebrew = screen.getByRole("main").textContent;
-		const footer = within(screen.getByRole("contentinfo"));
+		const footer = byFullText(within(screen.getByRole("contentinfo")));
 		expect(footer.getByText("אתרים עם ClassKit לעסקים שמנהלים שיעורים ותורים. בוחרים חבילה וקובעים פגישה.")).toBeDefined();
 		expect(document.documentElement.lang).toBe("he");
 		expect(document.documentElement.dir).toBe("rtl");

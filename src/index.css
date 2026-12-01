@@ -99,7 +99,7 @@ small { font-size: var(--text-small); line-height: var(--leading-small); }
 	mask: radial-gradient(circle var(--notch) at 0 calc(100% - var(--tear)), transparent 97%, var(--ink)) 0 0 / 51% 100% no-repeat, radial-gradient(circle var(--notch) at 100% calc(100% - var(--tear)), transparent 97%, var(--ink)) 100% 0 / 51% 100% no-repeat; }
 .gate-pass { padding: 28px 28px 0; }
 .package-pass { align-self: stretch; --notch: 13px; --tear: 76px; display: flex; flex-direction: column; border-radius: 18px; background: var(--sand); }
-.package-pass-coral { background: var(--coral); z-index: 2; }
+.package-pass-coral { background: var(--coral); --brand-dot: var(--paper); z-index: 2; }
 .package-pass-ink { background: var(--ink); color: var(--paper); }
 .pass-label { font: 500 var(--text-label)/var(--leading-small) var(--font-sans); letter-spacing: var(--tracking-label); text-transform: uppercase; }
 .gate-pass header { display: flex; justify-content: space-between; gap: 16px; margin-block-end: 18px; }

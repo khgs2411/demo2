@@ -1,8 +1,11 @@
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { cleanup, render, screen as documentScreen, within } from "@testing-library/react";
 import { afterEach, expect, it } from "vitest";
 import { i18n } from "../../i18n";
 import { parseHash } from "../../app/router";
+import { byFullText } from "../../test-text";
 import { PackagesPage } from "./page";
+
+const screen = byFullText(documentScreen);
 
 const ids = ["system-basic", "system-studio", "system-partner", "site-quick", "site-landing", "site-business"];
 

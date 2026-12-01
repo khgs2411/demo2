@@ -10,6 +10,7 @@ import { Hero } from "./hero";
 import { HomePackages } from "./home-packages";
 import { WhyStrip } from "./why-strip";
 import "./home.css";
+import { withBrand } from "../../ui/brand";
 
 export function ShowcasePage({ section }: { section?: ShowcaseSection }) {
 	const { t, i18n } = useTranslation("shell");
@@ -25,8 +26,8 @@ export function ShowcasePage({ section }: { section?: ShowcaseSection }) {
 		<FeatureSheet copy={copy} reduced={reduced} english={english} />
 		<section className="what-is-classkit" id="what-is-classkit" aria-labelledby="what-is-classkit-heading">
 			<div className="wrap">
-				<h2 id="what-is-classkit-heading">{copy.whatIsClassKit.title}</h2>
-				<p>{copy.whatIsClassKit.description}</p>
+				<h2 id="what-is-classkit-heading">{withBrand(copy.whatIsClassKit.title)}</h2>
+				<p>{withBrand(copy.whatIsClassKit.description)}</p>
 			</div>
 		</section>
 		<HomePackages copy={copy} reduced={reduced} english={english} />

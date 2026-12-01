@@ -6,6 +6,7 @@ import { PackageLedger } from "./ledger";
 import { PackageAddons } from "./addons";
 import { PackageFaq } from "./faq";
 import "./packages.css";
+import { withBrand } from "../../ui/brand";
 
 export function PackagesPage() {
 	const { t } = useTranslation("packages");
@@ -14,9 +15,9 @@ export function PackagesPage() {
 			<section className="package-intro">
 				<h1>{t("pageTitle")}</h1>
 				<div className="package-explain">
-					<h2>{t("explainTitle")}</h2>
-					<p>{t("intro")}</p>
-					<TextLink href="#what-is-classkit">{t("moreAboutClassKit")}</TextLink>
+					<h2>{withBrand(t("explainTitle"))}</h2>
+					<p>{withBrand(t("intro"))}</p>
+					<TextLink href="#what-is-classkit">{withBrand(t("moreAboutClassKit"))}</TextLink>
 				</div>
 				<p className="price-hint">
 					<span className="ast" aria-hidden="true">*</span>{t("priceHint")}{" "}

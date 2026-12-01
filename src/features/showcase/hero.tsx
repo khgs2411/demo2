@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { useTranslation } from "react-i18next";
+import { Brand } from "../../ui/brand";
 import { SectionLink } from "../../ui/section-link";
 import { Ticket } from "../../ui/ticket";
 import { localBounds, useFrames } from "./home-motion";
@@ -106,7 +107,7 @@ export function Hero({ copy, reduced }: { copy: HomeCopy; reduced: boolean }) {
 	const { t } = useTranslation("shell");
 	return <section className="hero"><div className="wrap">
 		<div>
-			<h1><span className="logo" role="img" aria-label={copy.h1[0]} data-still={reduced || undefined}><i className="ink" /><i className="dot" /></span>{copy.h1[1]}</h1>
+			<h1><Brand hero still={reduced} /> {copy.h1[1]}</h1>
 			<p className="sub">{copy.sub}</p>
 			<div className="actions">
 				<Ticket href="#/book" stub={t("ticketNumber")}>{t("homeBookMeeting")}</Ticket>

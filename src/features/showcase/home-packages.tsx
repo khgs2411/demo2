@@ -4,6 +4,7 @@ import { Pass } from "../../ui/pass";
 import { TextLink } from "../../ui/text-link";
 import { getHeadlineOffers } from "../packages";
 import type { HomeCopy } from "./home-scenes";
+import { withBrand } from "../../ui/brand";
 
 const offers = getHeadlineOffers("system");
 const tones = ["sand", "coral", "ink"] as const;
@@ -64,13 +65,13 @@ export function HomePackages({ copy, reduced, english }: { copy: HomeCopy; reduc
 	const { t } = useTranslation(["shell", "packages"]);
 	const fan = usePassFan(reduced, english);
 	return <section className="packs" id="packs" aria-labelledby="home-packages-heading"><div className="wrap">
-		<div className="head"><h2 id="home-packages-heading">{copy.packsTitle[0]}<br />{copy.packsTitle[1]}</h2><p>{copy.packsSub}</p></div>
+		<div className="head"><h2 id="home-packages-heading">{copy.packsTitle[0]}<br />{copy.packsTitle[1]}</h2><p>{withBrand(copy.packsSub)}</p></div>
 		<div className="passes package-passes" ref={fan}>
 			{offers.map(({ id, priceKey, recommended }, index) => <Pass key={id} variant="package" tone={tones[index]}
 				stamp={recommended ? copy.rec : undefined}
 				stub={<><a href={`#/book/${id}`}>{t("homeBookMeeting")}</a><span className="serial">{copy.min}</span></>}
 			>
-				<div className="name"><h3>{t(`offers.${id}.name`, { ns: "packages" })}</h3><span className="admit">{copy.admit}</span></div>
+				<div className="name"><h3>{t(`offers.${id}.name`, { ns: "packages" })}</h3><span className="admit">{withBrand(copy.admit)}</span></div>
 				<div className="price">{t(priceKey, { ns: "packages" })}<small>{copy.month}</small></div>
 				<ul>{copy.plans[id as keyof HomeCopy["plans"]].map(item => <li key={item}>{item}</li>)}</ul>
 			</Pass>)}
@@ -78,7 +79,7 @@ export function HomePackages({ copy, reduced, english }: { copy: HomeCopy; reduc
 		<p className="terms">{copy.terms}</p>
 		<div className="extras">
 			<div className="extra">
-				<div><h3>{copy.siteOnly[0]}</h3><p>{copy.siteOnly[1]}</p></div>
+				<div><h3>{withBrand(copy.siteOnly[0])}</h3><p>{copy.siteOnly[1]}</p></div>
 				<TextLink href="#/packages">{copy.siteOnlyLink}</TextLink>
 			</div>
 			<div className="extra">
