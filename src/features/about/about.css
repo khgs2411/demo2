@@ -1,7 +1,7 @@
 /* Why me: the about page, in the ticket language. */
 .shell-content > main.inner-page.about-page { overflow-x: clip; }
-.shell-content .about-page h1 { font-size: var(--text-mega); text-wrap: balance; }
-.about-page .lede { max-inline-size: 44ch; margin-block-start: 22px; font-size: var(--text-lead); }
+.shell-content .about-page h1 { font-size: clamp(2.6rem, 1.2rem + 3.8vw, 4.8rem); text-wrap: balance; }
+.about-page .lede { max-inline-size: 44ch; margin-block-start: 22px; font-size: clamp(1.05rem, .98rem + .35vw, 1.25rem); }
 .about-page .actions { margin-block-start: 32px; }
 .about-page :focus-visible { outline-color: var(--coral); }
 
@@ -35,14 +35,14 @@
 .jobs-owner .me, .jobs.mine .jobs-owner .you { opacity: 0; }
 .jobs.mine .jobs-owner .me { opacity: 1; }
 .jobs.mine .jobs-owner { background: var(--coral); }
-.jobs-left { block-size: var(--tear); margin: 8px -24px 0; padding-inline: 24px; display: flex; align-items: center; border-block-start: 2px dashed var(--perf); font: 700 var(--text-title)/var(--leading-heading) var(--font-display); }
+.jobs-left { block-size: var(--tear); margin: 8px -24px 0; padding-inline: 24px; display: flex; align-items: center; border-block-start: 2px dashed var(--perf); font: 700 clamp(1.05rem, 1rem + .3vw, 1.25rem)/1.25 var(--font-display); }
 
 /* The three reasons and the close: one perforated sheet with a dark stub, as on home */
 .about-reasons { padding-block-end: 0; }
 .reasons { display: grid; border-radius: 22px; overflow: hidden; background: var(--surface); }
 .reason { display: grid; gap: 28px; align-content: start; padding: clamp(26px, 3vw, 44px); border-block-end: 2px dashed var(--perf); min-inline-size: 0; }
-.reason h2 { font-size: var(--text-title); line-height: 1.08; text-wrap: balance; }
-.reason-text p { margin-block-start: 14px; max-inline-size: 46ch; color: var(--muted); font-size: var(--text-lead); }
+.reason h2 { font-size: clamp(1.7rem, 1.1rem + 1.5vw, 2.5rem); line-height: 1.08; text-wrap: balance; }
+.reason-text p { margin-block-start: 14px; max-inline-size: 46ch; color: var(--muted); font-size: clamp(1rem, .96rem + .2vw, 1.1rem); }
 @media (min-width: 900px) {
 	.reasons { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
 	.r-work { grid-template-columns: minmax(0, 1.15fr) minmax(240px, 1fr); align-items: center; border-inline-end: 2px dashed var(--perf); }
@@ -69,21 +69,21 @@
 .years-holes i { position: relative; inline-size: var(--hole); block-size: var(--hole); border-radius: 50%; border: 1.5px dashed rgb(26 24 20 / .45); display: grid; place-items: center; font: 500 var(--text-label)/var(--leading-small) var(--font-sans); font-variant-numeric: tabular-nums; font-style: normal; color: rgb(26 24 20 / .55); }
 .years-holes i::after { content: ""; position: absolute; inset: -1.5px; border-radius: 50%; background: var(--surface); box-shadow: inset 0 2px 4px rgb(26 24 20 / .4); scale: 0; transition: scale .3s var(--spring) calc(200ms + var(--i) * 90ms); }
 .years-card.punched .years-holes i::after { scale: 1; }
-.years-big { font: 900 var(--text-h2)/var(--leading-display) var(--font-display); letter-spacing: var(--tracking-display); }
+.years-big { font: 900 clamp(2.4rem, 1.8rem + 1.6vw, 3.2rem)/1 var(--font-display); letter-spacing: -.02em; }
 
 .tool-pass { inline-size: 100%; rotate: 2deg; }
-.tool-pass .package-pass h3 { font: 900 var(--text-title)/var(--leading-heading) var(--font-display); letter-spacing: 0; }
+.tool-pass .package-pass h3 { font: 900 1.6rem/1.1 var(--font-display); letter-spacing: -.01em; }
 .tool-pass .package-pass ul { gap: 10px; font-size: var(--text-body); }
 .tool-pass .package-pass .body { padding-block-end: 24px; }
 .tool-pass .fine { font-size: var(--text-label); opacity: .7; }
 
 .r-close { position: relative; grid-column: 1 / -1; align-items: center; gap: 32px; border: 0; background: var(--ink); color: var(--paper); padding-block: clamp(40px, 5vw, 72px); }
 @media (min-width: 900px) { .r-close { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
-.r-close h2 { font-size: var(--text-h2); }
+.r-close h2 { font-size: clamp(2.4rem, 1.4rem + 3vw, 4rem); }
 .r-close p { margin-block-start: 12px; max-inline-size: 40ch; color: rgb(242 234 219 / .65); }
 .r-close .cta { justify-self: start; rotate: -4deg; }
 @media (min-width: 900px) { .r-close .cta { justify-self: center; } }
-.about-page .ticket.ticket-large { --notch: 13px; --ticket-size: var(--text-body); --ticket-main-padding: 22px 36px; --ticket-stub-padding: 22px; --ticket-stub-size: var(--text-small); white-space: nowrap; }
+.about-page .ticket.ticket-large { --notch: 13px; --ticket-size: 1.2rem; --ticket-main-padding: 22px 36px; --ticket-stub-padding: 22px; --ticket-stub-size: var(--text-small); white-space: nowrap; }
 
 @media (prefers-reduced-motion: reduce) {
 	.about-page *, .about-page *::before, .about-page *::after { transition: none !important; animation: none !important; }
