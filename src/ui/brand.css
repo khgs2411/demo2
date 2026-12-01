@@ -1,32 +1,27 @@
 /* The ClassKit mark in text. Its letter height matches the text's cap height (--brand-cap, in em of the text),
    its baseline sits on the text's baseline, and its letters take the text color; the dot is --brand-dot (coral).
-   Glyph box 1501x340 at (46, 44) in the PNG; cap height 318 of 340; baseline 9 above the box bottom.
+   Glyph box 1501x340 at (46, 44); cap height 318 of 340; baseline 9 above the box bottom.
    The doubled class keeps descendant rules such as `.lead span` from changing its display or size. */
-.brand.brand { --h: calc(var(--brand-cap, .7em) * 340 / 318); --w: calc(var(--h) * 1501 / 340); --cut: .5px;
+.brand.brand { --h: calc(var(--brand-cap, .7em) * 340 / 318); --w: calc(var(--h) * 1501 / 340);
 	display: inline-block; position: relative; block-size: var(--h); inline-size: var(--w); vertical-align: calc(var(--h) * -9 / 340);
 	margin: 0 .06em; padding: 0; font-size: inherit; unicode-bidi: isolate; }
-.brand.brand > .ink { position: absolute; inset: 0; display: block; background: currentColor;
-	-webkit-mask-image: url(./classkit-wordmark.png), radial-gradient(circle at 84.68% 14.7%, transparent calc(var(--w) * 49 / 1501 + var(--cut)), #000 calc(var(--w) * 49 / 1501 + var(--cut) + .5px));
-	mask-image: url(./classkit-wordmark.png), radial-gradient(circle at 84.68% 14.7%, transparent calc(var(--w) * 49 / 1501 + var(--cut)), #000 calc(var(--w) * 49 / 1501 + var(--cut) + .5px));
-	-webkit-mask-size: calc(var(--w) * 1591 / 1501) auto, 100% 100%; mask-size: calc(var(--w) * 1591 / 1501) auto, 100% 100%;
-	-webkit-mask-position: calc(var(--w) * -46 / 1501) calc(var(--w) * -44 / 1501), 0 0; mask-position: calc(var(--w) * -46 / 1501) calc(var(--w) * -44 / 1501), 0 0;
-	-webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-composite: source-in; mask-composite: intersect; }
-.brand.brand > .dot { --dot: calc(var(--w) * 98 / 1501); position: absolute; display: block; left: 84.68%; top: 14.7%; translate: -50% -50%; inline-size: var(--dot); aspect-ratio: 1; border-radius: 50%;
-	background: var(--brand-dot, var(--coral)); border: max(1px, calc(var(--dot) * .1)) dashed transparent; }
+.brand.brand > svg { display: block; inline-size: 100%; block-size: 100%; overflow: visible; }
+.brand.brand .dot { fill: var(--brand-dot, var(--coral)); stroke: transparent; stroke-width: 9.9; stroke-dasharray: 12 9;
+	transform-box: fill-box; transform-origin: center; }
 .brand.brand > .sr { position: absolute; display: block; inline-size: 1px; block-size: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; font-size: inherit; }
 /* Display faces carry a lower cap height than Plex. */
 h1 .brand, h2 .brand, h3 .brand { --brand-cap: .64em; }
 h2.lead .brand { --brand-cap: .7em; }
 
 /* The headline size: the mark alone on its line, and the dot is punched in. */
-.brand.brand.brand-hero { --w: 4.2em; --h: calc(var(--w) * 340 / 1501); --cut: 1px; --hole: rgb(26 24 20 / .45);
+.brand.brand.brand-hero { --w: 4.2em; --h: calc(var(--w) * 340 / 1501); --hole: rgb(26 24 20 / .45);
 	display: block; max-inline-size: 100%; block-size: auto; aspect-ratio: 1501 / 340; margin: 0 0 .36em; vertical-align: baseline; color: var(--ink); }
-.brand-hero > .dot { animation: brand-punch .9s var(--ease) .45s both; }
+.brand-hero .dot { animation: brand-punch .9s var(--ease) .45s both; }
 @keyframes brand-punch {
-	0%, 35% { background-color: transparent; border-color: var(--hole); scale: 1; }
-	55% { background-color: var(--brand-dot, var(--coral)); border-color: transparent; scale: .62; }
+	0%, 35% { fill: transparent; stroke: var(--hole); scale: 1; }
+	55% { fill: var(--brand-dot, var(--coral)); stroke: transparent; scale: .62; }
 	78% { scale: 1.12; }
-	100% { background-color: var(--brand-dot, var(--coral)); border-color: transparent; scale: 1; }
+	100% { fill: var(--brand-dot, var(--coral)); stroke: transparent; scale: 1; }
 }
-.brand-hero[data-still] > .dot { animation: none; }
-@media (prefers-reduced-motion: reduce) { .brand-hero > .dot { animation: none; } }
+.brand-hero[data-still] .dot { animation: none; }
+@media (prefers-reduced-motion: reduce) { .brand-hero .dot { animation: none; } }
