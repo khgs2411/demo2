@@ -4,6 +4,7 @@ import { Input } from "../../ui/input";
 import { TextLink } from "../../ui/text-link";
 import { Ticket, type TicketTone } from "../../ui/ticket";
 import { readResetEmail, rememberResetEmail } from "./password-reset/memory";
+import { withBrand } from "../../ui/brand";
 
 export function AccountStep({ stepStub = "02", tone, product, loading, busy, onPassword, onGoogle, onBack, signInOnly = false, title, description, email, emailReadOnly }: { stepStub?: string; tone?: TicketTone;
 	product: { auth_mode: string; email_password_enabled: boolean; google_oauth_enabled: boolean } | null;
@@ -22,7 +23,7 @@ export function AccountStep({ stepStub = "02", tone, product, loading, busy, onP
 		onPassword(signIn ? "signIn" : "signUp", String(form.get("email")), String(form.get("password")));
 	}
 	return <>
-		<h1 tabIndex={-1}>{title ?? t("aTitle")}</h1><p className="lede">{description ?? t("aLede")}</p>
+		<h1 tabIndex={-1}>{title ?? t("aTitle")}</h1><p className="lede">{description ?? withBrand(t("aLede"))}</p>
 		{loading ? <p role="status">{t("loading")}</p> : <>
 			{product?.google_oauth_enabled && <GoogleSignIn busy={busy} onGoogle={onGoogle} />}
 			{product?.google_oauth_enabled && product.email_password_enabled && <div className="or booking-label">{t("or")}</div>}

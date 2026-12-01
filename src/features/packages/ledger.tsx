@@ -5,6 +5,7 @@ import { Pass } from "../../ui/pass";
 import { TextLink } from "../../ui/text-link";
 import { getHeadlineOffers, serviceLines, type StudioPackage } from "./catalog";
 import { PackageBenefits } from "./offer-details";
+import { withBrand } from "../../ui/brand";
 
 const passTones = ["sand", "coral", "ink"] as const;
 const passFanDelay = 350; // packages.html starts the fan after the fonts have settled.
@@ -37,7 +38,7 @@ function MonthlyPasses({ offers }: { offers: readonly StudioPackage[] }) {
 		{offers.map((offer, index) => <Pass key={offer.id} variant="package" tone={passTones[index]}
 			stamp={offer.recommended ? t("recommendedStamp") : undefined}
 			stub={<><PackageBookingLink offer={offer} /><span className="serial">{t("minimum")}</span></>}>
-			<div className="name"><h3>{t(`offers.${offer.id}.name`)}</h3><span className="admit">{t("lines.system.name")}</span></div>
+			<div className="name"><h3>{t(`offers.${offer.id}.name`)}</h3><span className="admit">{withBrand(t("lines.system.name"))}</span></div>
 			<div className="price"><bdi>{t(offer.priceKey)}</bdi><small>{t("monthly")}</small></div>
 			<PackageBenefits offer={offer} />
 		</Pass>)}
@@ -63,7 +64,7 @@ export function PackageLedger() {
 	const { t } = useTranslation("packages");
 	return <>{serviceLines.map(line => <section className="package-line" key={line} aria-labelledby={`package-line-${line}`}>
 		<div className="package-line-head">
-			<h2 id={`package-line-${line}`}>{t(`lines.${line}.name`)}</h2>
+			<h2 id={`package-line-${line}`}>{withBrand(t(`lines.${line}.name`))}</h2>
 			<p>{t(`lines.${line}.terms`)}</p>
 		</div>
 		{line === "system" ? <MonthlyPasses offers={getHeadlineOffers(line)} /> : <SiteTickets offers={getHeadlineOffers(line)} />}

@@ -7,6 +7,7 @@ import { Ticket } from "../../ui/ticket";
 import { useStudio } from "./use-studio";
 import { MeetingList } from "./meeting-list";
 import "./studio.css";
+import { withBrand } from "../../ui/brand";
 
 export function StudioPage() {
 	const context = useProductContext();
@@ -32,7 +33,7 @@ function StudioSession({ context, access, accountAdapter, passwordChange }: {
 	const { session } = context;
 	const gate = state.step === "signed_out";
 	return <main data-module="studio" className={`inner-page studio-page${gate ? " gate" : ""}`}><div className={`inner-wrap${gate ? " gate-layout" : ""}`}><section>
-		{state.error && <p role="alert" className="notice error">{state.error.message ?? t(state.error.code === "redirect_storage" ? "storageError" : "networkError")}</p>}
+		{state.error && <p role="alert" className="notice error">{state.error.message ?? withBrand(t(state.error.code === "redirect_storage" ? "storageError" : "networkError"))}</p>}
 		{gate ? <>
 			{passwordChange.signedOut && <p role="status">{t("passwordChange.outcomes.signed_out", { ns: "booking" })}</p>}
 			<AccountStep stepStub="№ 00" tone="ink" product={context.product} loading={false} busy={busy} signInOnly title={t("title")} description={t("signInDescription")}

@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Ticket } from "../../ui/ticket";
 import { getBookingOptions, getHeadlineOffers, serviceLines } from "../packages";
 import type { BookingSelection } from "./machine";
+import { withBrand } from "../../ui/brand";
 
 export function PackageStep({ selection, onChange, onContinue, stepStub = "1/3" }: {
 	selection: BookingSelection; onChange: (selection: BookingSelection) => void; onContinue: () => void; stepStub?: string;
@@ -12,7 +13,7 @@ export function PackageStep({ selection, onChange, onContinue, stepStub = "1/3" 
 		<h1 tabIndex={-1}>{t("pTitle")}</h1><p className="lede">{t("pLede")}</p>
 		<div role="radiogroup" aria-label={t("sPackage")}>
 			{serviceLines.map(line => <section className="booking-package-line" key={line} aria-labelledby={`booking-line-${line}`}>
-				<h2 className="line-name" id={`booking-line-${line}`}>{t(`packages:lines.${line}.name`)}<small>{t(`lineTerms.${line}`)}</small></h2>
+				<h2 className="line-name" id={`booking-line-${line}`}><span>{withBrand(t(`packages:lines.${line}.name`))}</span><small>{t(`lineTerms.${line}`)}</small></h2>
 				{getHeadlineOffers(line).map(entry => {
 					const selected = selection.packageId === entry.id;
 					const benefits = t(`benefits.${entry.id}`, { returnObjects: true }) as string[];
@@ -33,7 +34,7 @@ export function PackageStep({ selection, onChange, onContinue, stepStub = "1/3" 
 			</section>)}
 		</div>
 		<fieldset className="booking-addons"><legend>{t("addonsLabel")}</legend>
-			<p>{t("packages:addons.price")}</p>
+			<p>{withBrand(t("packages:addons.price"))}</p>
 			{addons.map(entry => <label className="check" key={entry.id}>
 				<input type="checkbox" checked={selection.addonInterests.includes(entry.id)} onChange={event => onChange({ ...selection,
 					addonInterests: event.target.checked ? [...selection.addonInterests, entry.id] : selection.addonInterests.filter(id => id !== entry.id),

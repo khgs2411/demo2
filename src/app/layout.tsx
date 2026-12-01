@@ -7,6 +7,7 @@ import { Header } from "./header";
 import { TicketDock } from "./ticket-dock";
 import { useRoute } from "./router";
 import "./chrome.css";
+import { withBrand } from "../ui/brand";
 
 export function Layout({ children }: { children: ReactNode }) {
 	const { t } = useTranslation("shell");
@@ -14,7 +15,7 @@ export function Layout({ children }: { children: ReactNode }) {
 	const studioAccess = getStudioAccess(useProductContext());
 	const showDock = route?.page !== "booking" && route?.page !== "showcase";
 	return <><Header /><div className="shell-content">{children}</div>{showDock && <TicketDock />}
-		<footer className={`footer${showDock ? " footer-with-dock" : ""}`}><div className="chrome-wrap"><p>{t("description")}</p>
+		<footer className={`footer${showDock ? " footer-with-dock" : ""}`}><div className="chrome-wrap"><p>{withBrand(t("description"))}</p>
 			{studioAccess !== "manager" && <TextLink href="#/account">{t("myRequests")}</TextLink>}
 		<span>{t("credit")}</span><span>© 2026</span></div></footer>
 	</>;

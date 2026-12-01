@@ -4,6 +4,7 @@ import { featureOrder, updatePicks, type Feature } from "./feature-picks";
 import { AppSnippet, BookingSnippet, CardSnippet, ChangeSnippet, RulesSnippet, ScheduleSnippet } from "./feature-snippets";
 import { animateChad, useFrames, useInView } from "./home-motion";
 import type { HomeCopy } from "./home-scenes";
+import { withBrand } from "../../ui/brand";
 
 const hintDelays = [1400, 0];
 
@@ -54,7 +55,7 @@ export function FeatureSheet({ copy, reduced, english }: { copy: HomeCopy; reduc
 	const build = copy.build;
 	const [siteTitle, siteDescription] = copy.tiles.site;
 	return <section className="get" id="get" aria-labelledby="get-heading"><div className="wrap">
-		<h2 className="lead" id="get-heading">{copy.getSub[0]} <span>{copy.getSub[1]}</span></h2>
+		<h2 className="lead" id="get-heading">{withBrand(copy.getSub[0])} <span>{copy.getSub[1]}</span></h2>
 		<div className="build"><div className="picker">
 			<div className="pickbar"><p>{build.pick}</p><div className="pick-acts">
 				<button type="button" className="linkbtn" onClick={() => { touched.current = true; dispatch({ type: "addAll" }); }}>{build.all}</button>
