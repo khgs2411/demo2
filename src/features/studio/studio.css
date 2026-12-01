@@ -1,21 +1,21 @@
 .studio-page .counts { margin-block-start: 10px; color: var(--muted); }
 .studio-part { padding-block-start: 40px; }
 .inner-page .studio-part h2 { display: flex; align-items: center; gap: 12px; font: 700 1.5rem/1.15 var(--font-display); margin-block-end: 18px; }
-.studio-part h2 small { inline-size: 30px; block-size: 30px; border-radius: 50%; display: grid; place-items: center; font: 500 .82rem/1 var(--font-mono); box-shadow: inset 0 2px 4px color-mix(in srgb, var(--ink) 40%, transparent), 0 0 0 1.5px var(--line); }
+.studio-part h2 small { inline-size: 30px; block-size: 30px; border-radius: 50%; display: grid; place-items: center; font: 500 var(--text-small)/1 var(--font-sans); font-variant-numeric: tabular-nums; box-shadow: inset 0 2px 4px color-mix(in srgb, var(--ink) 40%, transparent), 0 0 0 1.5px var(--line); }
 .studio-part > p { color: var(--muted); }
 .studio-meetings { display: grid; gap: 16px; }
 .studio-meetings .mt { display: grid; background: var(--surface); border-radius: 18px; }
 .studio-meetings .pending { --tear: 178px; --notch: 12px; --stub-width: 300px; }
 .studio-meetings dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); gap: 14px 24px; padding: 24px 26px; }
-.studio-meetings dt { font: 500 .78rem/1.3 var(--font-sans); color: var(--muted); }
-.studio-meetings .mt dd { font-size: .95rem; margin-block-start: 2px; overflow-wrap: anywhere; }
+.studio-meetings dt { font: 500 var(--text-label)/var(--leading-small) var(--font-sans); color: var(--muted); }
+.studio-meetings .mt dd { font-size: var(--text-small); margin-block-start: 2px; overflow-wrap: anywhere; }
 .studio-meetings .mt .customer-name { font: 700 1.2rem/1.2 var(--font-display); }
 .studio-meetings .package-name { font-weight: 600; }
 .studio-meetings .decide { padding: 22px 24px; border-block-start: 2px dashed var(--perf); margin-inline: 14px; display: grid; gap: 14px; align-content: center; }
 .studio-meetings .decide .fields { margin: 0; max-inline-size: none; }
 .studio-meetings .decide .actions { margin: 0; gap: 10px; }
 .studio-meetings .plain { background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
-.studio-meetings .mt.plain .customer-name { font-size: 1.1rem; }
+.studio-meetings .mt.plain .customer-name { font-size: var(--text-body); }
 @media (min-width: 900px) {
 	.studio-meetings .pending { grid-template-columns: minmax(0, 1fr) var(--stub-width); --tear-position: calc(100% - var(--stub-width)); mask: var(--tear-across-mask); }
 	.studio-meetings .pending:dir(rtl) { --tear-position: var(--stub-width); }
@@ -28,7 +28,7 @@
 	border-radius: 50%; border: 2px solid var(--ink); rotate: -14deg;
 	box-shadow: 0 0 0 4px var(--surface), 0 0 0 5.5px var(--ink);
 	background: color-mix(in srgb, var(--sage) 50%, var(--surface));
-	font: 900 1.1rem/1 var(--font-display); animation: studio-stamp .45s var(--spring) both;
+	font: 900 var(--text-body)/var(--leading-body) var(--font-display); animation: studio-stamp .45s var(--spring) both;
 }
 .studio-meetings .stamp.reject { background: var(--sand); }
 .studio-meetings .leaving { animation: studio-leave .5s .7s var(--ease) both; }

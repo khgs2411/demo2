@@ -1,4 +1,4 @@
-.packages-page { font-size: 1rem; }
+.packages-page { font-size: var(--text-body); }
 /* Intro: the headline beside what ClassKit is */
 .package-intro { display: grid; gap: 22px 64px; align-items: end; }
 @media (min-width: 900px) { .package-intro { grid-template-columns: 1fr 1fr; } }
@@ -6,14 +6,14 @@
 .package-explain p { color: var(--muted); margin-block-start: 8px; max-inline-size: 46ch; }
 .package-explain .link-arrow { display: inline-block; margin-block-start: 8px; }
 .packages-page .ast { color: var(--coral); font-family: var(--font-display); font-weight: 900; margin-inline-end: 4px; }
-.price-hint { grid-column: 1 / -1; font-size: .95rem; color: var(--muted); }
+.price-hint { grid-column: 1 / -1; font-size: var(--text-small); color: var(--muted); }
 .price-hint a { color: var(--ink); }
 
 /* A service line */
 .package-line { padding-block: clamp(48px, 7vw, 88px) 0; }
 .package-line-head { display: grid; gap: 10px 40px; align-items: end; margin-block-end: 30px; }
 @media (min-width: 820px) { .package-line-head { grid-template-columns: 1fr 1.1fr; } }
-.package-line-head p { color: var(--muted); max-inline-size: 48ch; font-size: .95rem; }
+.package-line-head p { color: var(--muted); max-inline-size: 48ch; font-size: var(--text-small); }
 
 @media (min-width: 860px) and (prefers-reduced-motion: no-preference) {
  .packages-page .package-pass { transition: transform .9s var(--ease-out); }
@@ -35,11 +35,11 @@ html[dir="ltr"] .packages-page .package-passes { --side: -1; } html[dir="rtl"] .
 .ride .r-body { padding: 26px 28px; display: grid; gap: 14px; }
 .ride .r-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; }
 .ride h3 { font-size: 1.5rem; }
-.ride .mark { font: 600 .78rem/1.2 var(--font-sans); background: var(--mustard); padding: 4px 8px; border-radius: 4px; }
+.ride .mark { font: 600 var(--text-label)/var(--leading-small) var(--font-sans); background: var(--mustard); padding: 4px 8px; border-radius: 4px; }
 .ride ul { grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 8px 26px; }
 .ride .r-stub { display: grid; align-content: center; gap: 6px; padding: 22px 28px; border-block-start: 2px dashed var(--perf); margin-inline: 16px; }
 .ride .price { justify-self: start; font: 900 2.8rem/1 var(--font-display); letter-spacing: -.03em; }
-.ride .once { font-size: .82rem; color: var(--muted); }
+.ride .once { font-size: var(--text-small); color: var(--muted); }
 .ride .r-stub a { margin-block-start: 6px; justify-self: start; }
 .ride { -webkit-mask: radial-gradient(circle var(--cut) at 0 calc(100% - 132px), transparent 97%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle var(--cut) at 100% calc(100% - 132px), transparent 97%, #000) 100% 0 / 51% 100% no-repeat;
 	mask: radial-gradient(circle var(--cut) at 0 calc(100% - 132px), transparent 97%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle var(--cut) at 100% calc(100% - 132px), transparent 97%, #000) 100% 0 / 51% 100% no-repeat; }
@@ -48,15 +48,15 @@ html[dir="ltr"] .packages-page .package-passes { --side: -1; } html[dir="rtl"] .
 	.ride:dir(rtl) { --tear-position: var(--stubw); }
 	.ride .r-stub { border-block-start: 0; border-inline-start: 2px dashed var(--perf); margin: 16px 0; padding-block: 10px; }
 }
-.terms { margin-block-start: 14px; font-size: .84rem; color: var(--muted); max-inline-size: 70ch; }
+.terms { margin-block-start: 14px; font-size: var(--text-small); color: var(--muted); max-inline-size: 70ch; }
 
 /* Extras (as on home) */
 .package-addons { margin-block-start: clamp(48px, 7vw, 80px); border: 2px dashed var(--perf); border-radius: 18px; padding: 24px 26px; display: grid; gap: 16px 40px; align-items: center; }
 @media (min-width: 820px) { .package-addons { grid-template-columns: 1fr auto; } }
 .inner-page .package-addons h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: -.01em; }
-.package-addons p { color: var(--muted); font-size: .92rem; margin-block-start: 6px; max-inline-size: 52ch; }
+.package-addons p { color: var(--muted); font-size: var(--text-small); margin-block-start: 6px; max-inline-size: 52ch; }
 .package-addons ul { list-style: none; display: grid; gap: 8px; }
-.package-addons li { font-size: .9rem; padding: 8px 14px; border-radius: 999px; background: var(--sand); }
+.package-addons li { font-size: var(--text-small); padding: 8px 14px; border-radius: 999px; background: var(--sand); }
 
 /* FAQ: questions torn along the perforation */
 .package-faq { padding-block: clamp(56px, 8vw, 100px) 0; display: grid; gap: 24px 64px; }
@@ -87,7 +87,7 @@ html[dir="ltr"] .packages-page .package-passes { --side: -1; } html[dir="rtl"] .
 
 .package-pass li.inherited { font-weight: 600; }
 .package-pass li.inherited::before { background: currentColor; }
-.ride ul { display: grid; gap: 8px 26px; font-size: .92rem; }
+.ride ul { display: grid; gap: 8px 26px; font-size: var(--text-small); }
 .ride li { display: flex; gap: 10px; }
 .ride li::before { content: ""; inline-size: 9px; block-size: 9px; border-radius: 50%; border: 1.5px solid currentColor; margin-block-start: .5em; flex: none; }
 .ride h3 { font: 700 1.5rem/1.15 var(--font-display); }

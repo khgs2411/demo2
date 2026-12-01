@@ -4,15 +4,15 @@
 .topline .mark { flex: none; display: inline-flex; align-items: center; gap: 10px; margin-inline-end: auto; font: 900 1.15rem/1 var(--font-display); text-decoration: none; }
 .topline .mark b { flex: none; inline-size: 30px; block-size: 30px; display: grid; place-items: center; background: var(--ink); color: var(--paper); font: 900 var(--text-title)/var(--leading-display) var(--font-display); transition: transform var(--duration-flip) var(--ease); }
 .topline .mark:hover b { transform: rotateX(180deg); }
-.links { display: flex; align-items: center; gap: 24px; font-size: .9rem; }
+.links { display: flex; align-items: center; gap: 24px; font-size: var(--text-small); }
 .links a, .account-link { text-decoration: none; font-weight: 500; }
 .links a[aria-current="page"] { text-decoration: underline; text-underline-offset: 7px; }
 .account-tools { display: flex; align-items: center; gap: 24px; }
-.account-link { font-size: .9rem; white-space: nowrap; }
-.lang { font: 500 .85rem/1.3 var(--font-sans); background: none; border: 0; color: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
-.topline .ticket-small { --notch: 6px; --ticket-size: .85rem; --ticket-leading: var(--leading-body); --ticket-main-padding: 9px 15px; --ticket-stub-padding: 10px; --ticket-stub-size: .72rem; --ticket-stub-leading: 1; }
+.account-link { font-size: var(--text-small); white-space: nowrap; }
+.lang { font: 500 var(--text-small)/var(--leading-small) var(--font-sans); background: none; border: 0; color: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+.topline .ticket-small { --notch: 6px; --ticket-size: var(--text-small); --ticket-leading: var(--leading-body); --ticket-main-padding: 9px 15px; --ticket-stub-padding: 10px; --ticket-stub-size: var(--text-label); --ticket-stub-leading: 1; }
 .topline .inner-ticket { display: none; }
-.footer { background: var(--ink); color: rgb(242 234 219 / .6); border-block-start: 1px solid rgb(242 234 219 / .1); font-size: .82rem; }
+.footer { background: var(--ink); color: rgb(242 234 219 / .6); border-block-start: 1px solid rgb(242 234 219 / .1); font-size: var(--text-small); }
 .footer .chrome-wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-block: 20px; }
 .footer p { max-inline-size: 44ch; }
 .footer a { color: var(--paper); }

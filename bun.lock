@@ -7,7 +7,6 @@
       "dependencies": {
         "@class-kit/react": "git+ssh://git@github.com/khgs2411/class-kit-sdk.git#v0.1.33",
         "@fontsource/frank-ruhl-libre": "^5.3.0",
-        "@fontsource/ibm-plex-mono": "^5.3.0",
         "@fontsource/ibm-plex-sans": "^5.3.0",
         "@fontsource/ibm-plex-sans-hebrew": "^5.3.0",
         "@tailwindcss/vite": "^4.3.0",
@@ -45,7 +44,6 @@
 
     "@fontsource/frank-ruhl-libre": ["@fontsource/frank-ruhl-libre@5.3.0", "", {}, "sha512-t9cbVzyuEJZGYafP01s7FQ1KAkh/Fs2nakfPzZpPY8BtfvGlZxQRxXAqJ/qluyfZXilpqw0Hk+GlYiWfmSSRTg=="],
 
-    "@fontsource/ibm-plex-mono": ["@fontsource/ibm-plex-mono@5.3.0", "", {}, "sha512-eTgnZjZEGk1QtD3ZstF+Vclo2HLAni8YMy34/DxllwZvyz1lR/1RF/xTiAquOBO7MvqBx8D2Ig2WCPMVfdZu7Q=="],
 
     "@fontsource/ibm-plex-sans": ["@fontsource/ibm-plex-sans@5.3.0", "", {}, "sha512-CbE4CbbEEZJX860XyUiRpsksXIQR8Rp2XDva2VO53NJox9tVNtusrysd2x5YkUEY3ErQ66W1IiiQL8/wihhw5w=="],
 
