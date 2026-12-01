@@ -6,7 +6,7 @@ import { Brand, withBrand } from "./brand";
 
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
-it("draws the mark with the name hidden inside it", () => {
+it("draws the SVG mark with the name hidden inside it", () => {
 	const { container } = render(<p>{withBrand("With ClassKit you get a site")}</p>);
 	const paragraph = container.querySelector("p")!;
 	expect(paragraph.textContent).toBe("With ClassKit you get a site");
