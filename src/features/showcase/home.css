@@ -17,6 +17,7 @@
 .showcase-page .hero { padding-block: clamp(28px, 6vw, 80px) clamp(56px, 8vw, 110px); }
 .showcase-page .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: center; }
 .showcase-page .hero .wrap > * { min-inline-size: 0; }
+.showcase-page .hero .classkit-wordmark { display: block; inline-size: clamp(12rem, 25vw, 20rem); max-inline-size: 100%; block-size: auto; margin-block-end: .25rem; }
 @media (min-width: 940px) { .showcase-page .hero .wrap { grid-template-columns: minmax(0, 1.3fr) minmax(460px, 1fr); gap: clamp(40px, 4vw, 72px); } }
 .showcase-page .hero p.sub { font-size: clamp(1.02rem, .96rem + .3vw, 1.18rem); color: var(--muted); max-inline-size: 38ch; margin-block-start: 24px; }
 .showcase-page .hero .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 26px; margin-block-start: 32px; }

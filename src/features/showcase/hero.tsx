@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "re
 import { useTranslation } from "react-i18next";
 import { SectionLink } from "../../ui/section-link";
 import { Ticket } from "../../ui/ticket";
+import classkitWordmark from "./classkit-wordmark.png";
 import { localBounds, useFrames } from "./home-motion";
 import { BookingRows, ManagePerson, ManagePhone, PunchCard, StudioBrowserBar, StudioLandscape, type HomeCopy } from "./home-scenes";
 
@@ -106,7 +107,7 @@ export function Hero({ copy, reduced }: { copy: HomeCopy; reduced: boolean }) {
 	const { t } = useTranslation("shell");
 	return <section className="hero"><div className="wrap">
 		<div>
-			<h1>{copy.h1[0]}<br />{copy.h1[1]}</h1>
+			<h1><img className="classkit-wordmark" src={classkitWordmark} alt={copy.h1[0]} width={1591} height={428} />{copy.h1[1]}</h1>
 			<p className="sub">{copy.sub}</p>
 			<div className="actions">
 				<Ticket href="#/book" stub={t("ticketNumber")}>{t("homeBookMeeting")}</Ticket>
