@@ -6,13 +6,13 @@ import { Brand, withBrand } from "./brand";
 
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
-it("draws the mark with the name hidden inside it", () => {
+it("draws the SVG mark with the name hidden inside it", () => {
 	const { container } = render(<p>{withBrand("With ClassKit you get a site")}</p>);
 	const paragraph = container.querySelector("p")!;
 	expect(paragraph.textContent).toBe("With ClassKit you get a site");
 	expect(paragraph.querySelectorAll(".brand")).toHaveLength(1);
 	expect(paragraph.querySelector(".brand .sr")?.textContent).toBe("ClassKit");
-	expect([...paragraph.querySelectorAll(".brand > i")].every(part => part.getAttribute("aria-hidden") === "true")).toBe(true);
+	expect(paragraph.querySelector(".brand > svg")?.getAttribute("aria-hidden")).toBe("true");
 });
 
 it("replaces every name in a string and leaves other text alone", () => {
